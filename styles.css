@@ -1,0 +1,243 @@
+/* Fuente bonita y base */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #f1f1f1;
+    min-height: 100vh;
+}
+
+/* Encabezado */
+header {
+    background: linear-gradient(90deg, #ff512f, #dd2476);
+    color: white;
+    padding: 12px 20px; /* reducido */
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    animation: fadeDown 1s ease-out;
+}
+
+header h1 {
+    font-size: 2.2rem; /* más compacto */
+    margin-bottom: 3px;
+}
+
+header p {
+    font-size: 1rem; /* antes 1.2rem */
+    opacity: 0.9;
+}
+
+/* Navegación */
+nav {
+    margin-top: 10px;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    list-style: none;
+    padding: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #ffce00;
+}
+
+/* Secciones principales */
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Títulos */
+h2, h3 {
+    background: linear-gradient(90deg, #ffce00, #ff512f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    animation: fadeUp 1s ease-out;
+}
+
+/* Paquetes en grid */
+#paquetes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 35px; /* más aire debajo del título */
+}
+
+/* Tarjetas de paquetes */
+.paquete {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+    animation: fadeUp 1s ease-out;
+}
+
+.paquete:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 8px 30px rgba(255, 206, 0, 0.3);
+    border: 1px solid rgba(255, 206, 0, 0.6);
+}
+
+.paquete p {
+    font-size: 0.95rem;
+    opacity: 0.85;
+}
+
+.paquete ul {
+    margin-top: 10px;
+    padding-left: 20px;
+    list-style-type: "🎶 ";
+}
+
+/* Botones */
+.btn-detalle, .btn-whatsapp {
+    display: inline-block;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    margin-top: 10px;
+    font-weight: bold;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.btn-detalle {
+    background-color: #ff512f;
+}
+.btn-detalle:hover {
+    background-color: #dd2476;
+    transform: scale(1.05);
+}
+.btn-whatsapp {
+    background-color: #25D366;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+}
+.btn-whatsapp:hover {
+    background-color: #1ebe5d;
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+}
+
+/* Efecto de brillo en botones */
+.btn-detalle::after, .btn-whatsapp::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.2);
+    transform: skewX(-20deg);
+    transition: left 0.5s;
+}
+.btn-detalle:hover::after, .btn-whatsapp:hover::after {
+    left: 100%;
+}
+
+/* Sección contacto */
+#contacto {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    margin-top: 40px;
+    animation: fadeUp 1s ease-out;
+}
+
+#contacto p {
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(90deg, #ff512f, #dd2476);
+    color: white;
+    text-align: center;
+    padding: 10px; /* reducido */
+    margin-top: 30px; /* menos margen superior */
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.3);
+}
+
+footer .social {
+    margin-top: 8px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+footer .social img {
+    width: 25px;
+    transition: transform 0.3s;
+}
+footer .social img:hover {
+    transform: scale(1.2);
+}
+
+/* Galería de imágenes (para páginas detalle) */
+.galeria {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.galeria img {
+    width: 250px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.galeria img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+}
+
+/* Título principal de Paquetes */
+#paquetes h2 {
+    font-size: 2.5rem; /* antes era el tamaño base del h2 */
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+
+/* Animaciones */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
